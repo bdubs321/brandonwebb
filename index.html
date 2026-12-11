@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Brandon Webb | Video Producer & Creative</title>
-  <meta name="description" content="Portfolio of Brandon Webb, video producer and creative professional specializing in story-driven video for brands, communications, and marketing.">
+  <meta name="description" content="Portfolio of Brandon Webb, video producer and creative. Driving Steel, a short documentary for Cypress Creek Energy produced with Creation Studios, won Platinum at the 2026 Viddy Awards.">
   <meta name="theme-color" content="#1a1a1a">
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -67,6 +67,61 @@
     a:focus-visible {
       outline: 1px solid rgba(255,255,255,0.7);
       outline-offset: 3px;
+    }
+
+    .award-pill {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      width: fit-content;
+      max-width: 100%;
+      margin: 0 0 1.15rem;
+      padding: 0.5rem 0.8rem 0.5rem 0.6rem;
+      border: 1px solid rgba(255,255,255,0.55);
+      color: #fff;
+      font-size: 10px;
+      font-weight: 500;
+      letter-spacing: 0.16em;
+      line-height: 1.35;
+      text-transform: uppercase;
+      text-decoration: none;
+    }
+    .award-pill__mark {
+      width: 7px;
+      height: 7px;
+      flex: none;
+      background: #fff;
+    }
+    .award-pill__text {
+      min-width: 0;
+    }
+    .award-link {
+      color: #fff;
+      text-decoration: underline;
+      text-underline-offset: 0.22em;
+      text-decoration-thickness: 1px;
+      text-decoration-color: rgba(255,255,255,0.35);
+    }
+    .award-detail {
+      margin-top: 1.25rem;
+    }
+    .award-source {
+      margin-top: 0.85rem;
+    }
+    @media (min-width: 768px) {
+      .award-pill.is-end { margin-left: auto; }
+    }
+    @media (hover: hover) and (pointer: fine) {
+      .award-pill:hover {
+        background: #fff;
+        color: #1a1a1a;
+      }
+      .award-pill:hover .award-pill__mark {
+        background: #1a1a1a;
+      }
+      .award-link:hover {
+        text-decoration-color: #fff;
+      }
     }
 
     .hero-copy {
@@ -174,7 +229,8 @@
   <section id="work" class="py-32 px-6 border-t border-white/10">
     <div class="max-w-7xl mx-auto">
       <h2 class="font-display text-5xl md:text-6xl mb-6">HIGHLIGHTED WORK</h2>
-      <p class="text-xs tracking-widest uppercase text-white/50 mb-16 max-w-3xl">Nine projects that best represent my range as a director, editor, and cinematographer.</p>
+      <p class="text-xs tracking-widest uppercase text-white/50 mb-5 max-w-3xl">Nine projects that best represent my range as a director, editor, and cinematographer.</p>
+      <p class="text-base md:text-lg leading-relaxed text-white/80 max-w-3xl mb-16"><a href="#driving-steel" class="award-link">Driving Steel</a>, the Cypress Creek Energy short documentary produced with Creation Studios, won <a href="https://cypresscreekenergy.com/news/driving-steel-goes-platinum-at-the-2026-viddy-awards/" class="award-link" target="_blank" rel="noopener noreferrer">Platinum at the 2026 Viddy Awards</a>.</p>
       <div id="featured-work" class="space-y-32"></div>
     </div>
   </section>
@@ -281,14 +337,15 @@
   <script>
     // Project data — set featured: true for Highlighted Work pieces.
     // role: "director" | "editor" | "cinematographer" | "director-editor" | "editor-cinematographer" | "cinematographer-drone" | "grip"
+    const DRIVING_STEEL_ANNOUNCEMENT = "https://cypresscreekenergy.com/news/driving-steel-goes-platinum-at-the-2026-viddy-awards/";
     const projects = [
       { title: "Memphis School of Excellence 15 Year Anniversary Video", category: "marketing", role: "cinematographer", featured: false, client: "Memphis School of Excellence", synopsis: "Memphis School of Excellence wanted a video to celebrate their 15 years of making a difference in the lives of students.", vimeoId: "1235525498", vimeoHash: "27cb54ba25" },
       { title: "Creation Studios Reel", category: "", role: "editor-cinematographer", featured: true, client: "Creation Studios", synopsis: "Creation Studios' most updated cinematography reel, showcasing beautiful imagery.", vimeoId: "1235518884", vimeoHash: "9020257eaa" },
       { title: "UNBOWED Pitch Video", category: "documentary", role: "editor-cinematographer", featured: true, client: "PURE Academy", synopsis: "This video was made as a pitch for a longer, multi-episodic docuseries about an inner-city boarding school in the heart of Memphis, TN. I was the editor and cinematographer.", vimeoId: "1235528644", vimeoHash: "b167794a65" },
       { title: "The Road to 10 Million", category: "documentary", role: "cinematographer-drone", featured: true, client: "Samaritan's Feet", synopsis: "This project for Samaritan's Feet involved multi-location shoots including South Africa. This story encompassed everything Samaritan's Feet has been up until now and everything it plans to do moving forward. It celebrated their giving away of their 10 millionth pair of shoes!", vimeoId: "1235912938", vimeoHash: "14a77a88b7" },
       { title: "We Fight Monsters Vision", category: "brand", role: "editor-cinematographer", featured: true, client: "We Fight Monsters", synopsis: "This video was made to effectively communicate the mission of We Fight Monsters and to help them raise support.", vimeoId: "1235525332", vimeoHash: "9e2f5180bd" },
-      { title: "Cypress Creek: Trailer", category: "documentary", role: "cinematographer-drone", featured: true, client: "Cypress Creek", synopsis: "Trailer for the Cypress Creek Steel River Story.", vimeoId: "1247268957", vimeoHash: "2699dbc77c" },
-      { title: "Cypress Creek: Steel River Story", category: "documentary", role: "cinematographer-drone", featured: true, client: "Cypress Creek", synopsis: "Cypress Creek wanted to showcase how the steel they're using for their solar project in eastern Arkansas came from steel manufacturers in the surrounding area.", vimeoId: "1247268882", vimeoHash: "61d74b193b" },
+      { title: "Driving Steel", anchor: "driving-steel", category: "documentary", role: "cinematographer-drone", featured: true, client: "Cypress Creek Energy", synopsis: "Cypress Creek Energy wanted to showcase how the steel they're using for their solar project in eastern Arkansas came from steel manufacturers in the surrounding area.", vimeoId: "1247268882", vimeoHash: "61d74b193b", award: { kicker: "Platinum · 2026 Viddy Awards", href: DRIVING_STEEL_ANNOUNCEMENT, note: "Platinum Winner at the 2026 Viddy Awards, the international competition's highest honor. About 2,000 entries from 25 countries, judged by the Association of Marketing and Communication Professionals. Produced with Creation Studios in Memphis. Announced December 8, 2026." } },
+      { title: "Driving Steel: Trailer", category: "documentary", role: "cinematographer-drone", featured: true, client: "Cypress Creek Energy", synopsis: "Trailer for Driving Steel, Cypress Creek Energy's short documentary.", vimeoId: "1247268957", vimeoHash: "2699dbc77c", award: { kicker: "Platinum · 2026 Viddy Awards", href: DRIVING_STEEL_ANNOUNCEMENT, note: "The film won Platinum, the competition's highest honor." } },
       { title: "Gun Violence Reduction Initiative", category: "documentary", role: "cinematographer", featured: true, client: "Memphis Police Department", synopsis: "Documentary work for Memphis Police Department to effectively communicate their efforts in getting ahead of gun violence in the city.", vimeoId: "1235551764", vimeoHash: "f09949c368" },
       { title: "Memphis Tourism Soul Trip #1", category: "social", role: "cinematographer", featured: false, client: "Memphis Tourism", synopsis: "Social media campaign for Memphis Tourism and its appeal to Memphis as a city to get out and have fun in.", vimeoId: "1235528535", vimeoHash: "613d203a49" },
       { title: "Pickering Case Study #1", category: "documentary", role: "cinematographer", featured: false, client: "Pickering Firm", synopsis: "The first in a series of case studies for the Pickering Firm. This one focuses on Pickering's care for the natural environment where they're working.", vimeoId: "1235527975", vimeoHash: "619d343a74" },
@@ -432,6 +489,19 @@
       slots.forEach((slot) => vimeoObserver.observe(slot));
     }
 
+    function awardMarkup(project, flip) {
+      const award = project.award;
+      if (!award) return { pill: "", note: "" };
+      const href = escapeHtml(award.href);
+      const end = flip ? " is-end" : "";
+      const pill = `<a class="award-pill${end}" href="${href}" target="_blank" rel="noopener noreferrer"><span class="award-pill__mark" aria-hidden="true"></span><span class="award-pill__text">${escapeHtml(award.kicker)}</span></a>`;
+      const noteText = award.note
+        ? `<p class="award-detail text-sm leading-relaxed text-white/60">${escapeHtml(award.note)}</p>`
+        : "";
+      const note = `${noteText}<p class="award-source text-sm leading-relaxed"><a class="award-link" href="${href}" target="_blank" rel="noopener noreferrer">Official announcement</a></p>`;
+      return { pill, note };
+    }
+
     function renderFeatured() {
       const container = document.getElementById("featured-work");
       const featured = projects.filter((p) => p.featured);
@@ -439,15 +509,19 @@
         const flip = i % 2 === 1;
         const title = escapeHtml(p.title);
         const meta = [p.client, formatCategory(p.category), formatRole(p.role)].filter(Boolean).map(escapeHtml).join(" · ");
+        const { pill, note } = awardMarkup(p, flip);
+        const idAttr = p.anchor ? ` id="${escapeHtml(p.anchor)}"` : "";
         return `
-        <article class="grid md:grid-cols-2 gap-12 items-start">
+        <article${idAttr} class="grid md:grid-cols-2 gap-12 items-start">
           <div class="video-container border border-white/10 ${flip ? "md:order-2" : ""}">
             ${videoSlot(p.vimeoId, p.title, p.vimeoHash)}
           </div>
           <div class="${flip ? "md:order-1 md:text-right" : ""}">
+            ${pill}
             <h3 class="font-display text-3xl sm:text-4xl mb-4">${title.toUpperCase()}</h3>
             <p class="text-xs tracking-widest uppercase text-white/40 mb-6">${meta}</p>
             <p class="text-white/70 leading-relaxed ${flip ? "md:ml-auto" : ""}">${escapeHtml(p.synopsis)}</p>
+            ${note}
           </div>
         </article>
       `;
@@ -464,8 +538,8 @@
       "UNBOWED Pitch Video",
       "The Road to 10 Million",
       "We Fight Monsters Vision",
-      "Cypress Creek: Trailer",
-      "Cypress Creek: Steel River Story",
+      "Driving Steel",
+      "Driving Steel: Trailer",
       "Gun Violence Reduction Initiative",
       "Orion Build Strong #1",
       "Orion Build Strong #2",
